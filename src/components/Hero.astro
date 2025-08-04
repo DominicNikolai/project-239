@@ -1,64 +1,332 @@
-<div class='container'>
-  <div class='cube cube--1'>
-    <div class='side side--back'>
-      <div class='spot spot--back'></div>
-    </div>
-    <div class='side side--left'>
-      <div class='spot spot--left'></div>
-    </div>
-    <div class='side side--right'>
-      <div class='spot spot--right'></div>
-    </div>
-    <div class='side side--top'>
-      <div class='spot spot--top'></div>
-    </div>
-    <div class='side side--bottom'>
-      <div class='spot spot--bottom'></div>
-    </div>
-    <div class='side side--front'>
-      <div class='spot spot--front'></div>
+<div class='demo'>
+  <div class='demo__content'>
+    <svg class='svg svg--defs'>
+      <radialGradient id='grad--bw' fx='25%' fy='25%'>
+        <stop offset='0%' stop-color='black'></stop>
+        <stop offset='30%' stop-color='black' stop-opacity='.2'></stop>
+        <stop offset='97%' stop-color='white' stop-opacity='.4'></stop>
+        <stop offset='100%' stop-color='black'></stop>
+      </radialGradient>
+
+      <mask id='mask' maskContentUnits='objectBoundingBox'>
+        <rect fill='url(#grad--bw)' width='1' height='1'></rect>
+      </mask>
+
+      <radialGradient id='grad--spot' fx='50%' fy='20%'>
+        <stop offset='10%' stop-color='white' stop-opacity='.7'></stop>
+        <stop offset='70%' stop-color='white' stop-opacity='0'></stop>
+      </radialGradient>
+
+      <!-- @ts-ignore -->
+      <radialGradient id='grad--bw-light' _fx='25%' fy='10%'>
+        <stop offset='60%' stop-color='black' stop-opacity='0'></stop>
+        <stop offset='90%' stop-color='white' stop-opacity='.25'></stop>
+        <stop offset='100%' stop-color='black'></stop>
+      </radialGradient>
+
+      <mask id='mask--light-top' maskContentUnits='objectBoundingBox'>
+        <rect
+          fill='url(#grad--bw-light)'
+          width='1'
+          height='1'
+          transform='rotate(180, .5, .5)'></rect>
+      </mask>
+
+      <mask id='mask--light-bottom' maskContentUnits='objectBoundingBox'>
+        <rect fill='url(#grad--bw-light)' width='1' height='1'></rect>
+      </mask>
+
+      <!-- Colors of bubble -->
+      <linearGradient id='grad' x1='0' y1='100%' x2='100%' y2='0'>
+        <stop offset='0%' stop-color='dodgerblue' class='stop-1'></stop>
+        <stop offset='50%' stop-color='fuchsia' class='stop-2'></stop>
+        <stop offset='100%' stop-color='yellow' class='stop-3'></stop>
+      </linearGradient>
+
+      <mask id='mask--collapse' maskContentUnits='objectBoundingBox'>
+        <circle r='.5' cx='.5' cy='.5' class='collapse-circle'></circle>
+      </mask>
+
+      <symbol id='splash'>
+        <g class='splash__group' fill='none' stroke='white' stroke-opacity='.8'>
+          <circle
+            r='49%'
+            cx='50%'
+            cy='50%'
+            stroke-width='3%'
+            stroke-dasharray='1% 10%'
+            class='splash__circle _hidden'></circle>
+          <circle
+            r='44%'
+            cx='50%'
+            cy='50%'
+            stroke-width='2%'
+            stroke-dasharray='1% 5%'
+            class='splash__circle _hidden'></circle>
+          <circle
+            r='39%'
+            cx='50%'
+            cy='50%'
+            stroke-width='1%'
+            stroke-dasharray='1% 8%'
+            class='splash__circle _hidden'></circle>
+          <circle
+            r='33%'
+            cx='50%'
+            cy='50%'
+            stroke-width='3%'
+            stroke-dasharray='1% 6%'
+            class='splash__circle _hidden'></circle>
+          <circle
+            r='26%'
+            cx='50%'
+            cy='50%'
+            stroke-width='1%'
+            stroke-dasharray='1% 7%'
+            class='splash__circle _hidden'></circle>
+          <circle
+            r='18%'
+            cx='50%'
+            cy='50%'
+            stroke-width='1%'
+            stroke-dasharray='1% 8%'
+            class='splash__circle _hidden'></circle>
+        </g>
+      </symbol>
+    </svg>
+
+    <div class='demo__defs hidden'>
+      <svg class='svg bubble' viewBox='0 0 200 200'>
+        <g class='bubble__group'>
+          <ellipse
+            rx='20%'
+            ry='10%'
+            cx='150'
+            cy='150'
+            fill='url(#grad--spot)'
+            transform='rotate(-225, 150, 150)'
+            class='shape _hidden'></ellipse>
+          <circle
+            r='50%'
+            cx='50%'
+            cy='50%'
+            fill='aqua'
+            mask='url(#mask--light-bottom)'
+            class='shape _hidden'></circle>
+          <circle
+            r='50%'
+            cx='50%'
+            cy='50%'
+            fill='yellow'
+            mask='url(#mask--light-top)'
+            class='shape _hidden'></circle>
+          <ellipse
+            rx='55'
+            ry='25'
+            cx='55'
+            cy='55'
+            fill='url(#grad--spot)'
+            transform='rotate(-45, 55, 55)'
+            class='shape _hidden'></ellipse>
+          <circle
+            r='50%'
+            cx='50%'
+            cy='50%'
+            fill='url(#grad)'
+            mask='url(#mask)'
+            class='shape _hidden'></circle>
+        </g>
+
+        <use xlink:href='#splash' class='bubble__splash'></use>
+      </svg>
     </div>
   </div>
 
-  <div class='cube cube--2'>
-    <div class='side side--back'>
-      <div class='spot spot--back'></div>
-    </div>
-    <div class='side side--left'>
-      <div class='spot spot--left'></div>
-    </div>
-    <div class='side side--right'>
-      <div class='spot spot--right'></div>
-    </div>
-    <div class='side side--top'>
-      <div class='spot spot--top'></div>
-    </div>
-    <div class='side side--bottom'>
-      <div class='spot spot--bottom'></div>
-    </div>
-    <div class='side side--front'>
-      <div class='spot spot--front'></div>
-    </div>
-  </div>
-
-  <div class='cube cube--3'>
-    <div class='side side--back'>
-      <div class='spot spot--back'></div>
-    </div>
-    <div class='side side--left'>
-      <div class='spot spot--left'></div>
-    </div>
-    <div class='side side--right'>
-      <div class='spot spot--right'></div>
-    </div>
-    <div class='side side--top'>
-      <div class='spot spot--top'></div>
-    </div>
-    <div class='side side--bottom'>
-      <div class='spot spot--bottom'></div>
-    </div>
-    <div class='side side--front'>
-      <div class='spot spot--front'></div>
-    </div>
-  </div>
+  <header class='demo__title demo-title'>
+    <svg class='svg demo-title__splash' viewBox='0 0 200 200'>
+      <use xlink:href='#splash'></use>
+    </svg>
+  </header>
 </div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const maxBubbles = 25;
+  const baseShapeSize = 200;
+  const minShapeSize = 50;
+  const time = 7;
+  const minTime = 4;
+
+  const posibleSides = ['top', 'right', 'bottom', 'left'] as const;
+  type Side = (typeof posibleSides)[number];
+
+  interface SideCoords {
+    x: number;
+    y: number;
+  }
+
+  interface TargetParams {
+    side: Side;
+    coords: SideCoords;
+  }
+
+  const container = document.querySelector('.demo') as HTMLElement;
+  const content = document.querySelector('.demo__content') as HTMLElement;
+  const title = document.querySelector('.demo__title') as HTMLElement;
+
+  const titleSplash = document.querySelector(
+    '.demo-title__splash'
+  ) as HTMLElement;
+  const shapeTemplate = document.querySelector('.bubble') as HTMLElement;
+
+  let containerWidth = container.clientWidth;
+  let containerHeight = container.clientHeight;
+
+  class Bubble {
+    bubble: HTMLElement;
+    //@ts-ignore
+    shapeSize: number;
+    //@ts-ignore
+    maxX: number;
+    //@ts-ignore
+    maxY: number;
+    content: HTMLElement;
+    splash: HTMLElement;
+    isCollapsed = false;
+    side?: Side;
+
+    constructor() {
+      this.bubble = shapeTemplate.cloneNode(true) as HTMLElement;
+      this.setSize();
+      this.setPos();
+      content.appendChild(this.bubble);
+
+      this.content = this.bubble.querySelector('.bubble__group') as HTMLElement;
+      this.splash = this.bubble.querySelector('.bubble__splash') as HTMLElement;
+
+      this.addAnimation();
+
+      this.bubble.addEventListener('click', () => {
+        if (!this.isCollapsed) {
+          this.isCollapsed = true;
+          this.collapse();
+        }
+      });
+    }
+
+    private setSize() {
+      this.shapeSize =
+        Math.round(Math.random() * (baseShapeSize - minShapeSize)) + minShapeSize;
+      this.bubble.style.width = `${this.shapeSize}px`;
+      this.bubble.style.height = `${this.shapeSize}px`;
+
+      this.maxX = containerWidth - this.shapeSize;
+      this.maxY = containerHeight - this.shapeSize;
+    }
+
+    private setPos() {
+      const target = this.getSide();
+      this.bubble.style.transform = `translate3d(${target.coords.x}px, ${target.coords.y}px, 0)`;
+    }
+
+    private getSide(): TargetParams {
+      const maxRandX = Math.round(Math.random() * this.maxX);
+      const maxRandY = Math.round(Math.random() * this.maxY);
+
+      const sides: Record<Side, SideCoords> = {
+        top: { x: maxRandX, y: 0 },
+        right: { x: this.maxX, y: maxRandY },
+        bottom: { x: maxRandX, y: this.maxY },
+        left: { x: 0, y: maxRandY }
+      };
+
+      if (this.side) delete sides[this.side];
+
+      const keys = Object.keys(sides) as Side[];
+      const newSide = keys[Math.floor(Math.random() * keys.length)];
+
+      return { side: newSide, coords: sides[newSide] };
+    }
+
+    private addAnimation() {
+      let delay = Math.random() * time;
+      const animate = () => {
+        const target = this.getSide();
+        this.side = target.side;
+        gsap.to(this.bubble, {
+          x: target.coords.x,
+          y: target.coords.y,
+          ease: 'slow(0.7, 0.7, false)',
+          delay,
+          duration: Math.random() * time + minTime,
+          onComplete: animate
+        });
+        delay = 0;
+      };
+      animate();
+    }
+
+    private collapse() {
+      gsap.set(this.content, {
+        scale: 0,
+        transformOrigin: '100px 100px',
+        opacity: 0
+      });
+
+      gsap.set(this.splash, {
+        scale: 0.5,
+        transformOrigin: '100px 100px',
+        opacity: 1
+      });
+
+      gsap.to(this.splash, {
+        scale: 1.5,
+        opacity: 0,
+        duration: 0.15,
+        ease: 'power1.out',
+        onComplete: () => {
+          this.setSize();
+          this.setPos();
+          gsap.to(this.content, {
+            scale: 1,
+            opacity: 1,
+            delay: 2,
+            duration: 0.3,
+            onComplete: () => {
+              this.isCollapsed = false;
+            }
+          });
+        }
+      });
+    }
+  }
+
+  const bubbles: Bubble[] = [];
+  for (let i = 0; i < maxBubbles; i++) {
+    bubbles.push(new Bubble());
+  }
+
+  window.addEventListener('resize', () => {
+    containerWidth = container.clientWidth;
+    containerHeight = container.clientHeight;
+    bubbles.forEach(b => {
+      b.maxX = containerWidth - b.shapeSize;
+      b.maxY = containerHeight - b.shapeSize;
+    });
+  });
+
+  title.addEventListener('click', () => {
+    gsap.set(titleSplash, {
+      scale: 0.5,
+      opacity: 1
+    });
+
+    gsap.to(titleSplash, {
+      scale: 1.5,
+      opacity: 0,
+      duration: 0.15,
+      ease: 'power1.out'
+    });
+  });
+</script>
